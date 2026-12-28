@@ -1,0 +1,36 @@
+# Try the PRODUCTION image on your own machine, without Traefik:
+#   docker compose -f docker-compose.local.yml up --build      → http://localhost:3000
+#   docker compose -f docker-compose.local.yml down            (add -v to also delete the data)
+name: kontique-local
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kontique}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-db-password}
+      POSTGRES_DB: ${POSTGRES_DB:-kontique}
+    volumes:
+      - kontique-local-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-kontique} -d ${POSTGRES_DB:-kontique}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: kontique:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-kontique}:${POSTGRES_PASSWORD:-change-me-db-password}@db:5432/${POSTGRES_DB:-kontique}
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env}
+      APP_URL: http://localhost:3000
+    ports:
+      - '127.0.0.1:3000:3000'
+
+volumes:
+  kontique-local-db:

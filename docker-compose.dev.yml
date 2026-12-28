@@ -1,0 +1,21 @@
+# Development: only the database runs in Docker. API and web run locally with `pnpm dev`.
+name: kontique-dev
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kontique}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-db-password}
+      POSTGRES_DB: ${POSTGRES_DB:-kontique}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - kontique-dev-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-kontique} -d ${POSTGRES_DB:-kontique}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  kontique-dev-db:

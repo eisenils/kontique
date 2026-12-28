@@ -1,0 +1,147 @@
+// Kontique data model.
+// Rules (docs/ARCHITECTURE.md): money = integer cents, signed (outflow < 0); balances are derived,
+// never stored; a transfer = two linked rows sharing `transferGroupId`; everything user-owned has userId.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  MEMBER
+}
+
+enum TransactionType {
+  EXPENSE
+  INCOME
+  TRANSFER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(MEMBER)
+
+  // Preferences (replace the legacy free-form JSON settings blob)
+  language     String   @default("en") // 'en' | 'de'
+  theme        String   @default("system") // 'light' | 'dark' | 'system'
+  font         String   @default("brand") // 'brand' | 'system' (native OS font)
+  timezone     String   @default("Europe/Berlin") // day boundaries and date ranges are computed in this zone
+
+  accounts      Account[]
+  tags          Tag[]
+  transactions  Transaction[]
+  refreshTokens RefreshToken[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                  String    @id @default(cuid())
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId              String
+  name                String
+  currency            String    @default("EUR") // ISO 4217; one currency per account
+  openingBalanceCents Int       @default(0)
+  sortOrder           Int       @default(0)
+  archivedAt          DateTime?
+
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+// Built-in category tree, seeded from packages/shared (CATEGORY_TREE). Labels are NOT stored here.
+model Category {
+  id        String          @id @default(cuid())
+  key       String          @unique // e.g. "food_and_drinks.groceries"
+  type      TransactionType
+  sortOrder Int             @default(0)
+  parent    Category?       @relation("CategoryTree", fields: [parentId], references: [id])
+  parentId  String?
+  children  Category[]      @relation("CategoryTree")
+
+  transactions Transaction[]
+}
+
+model Transaction {
+  id         String          @id @default(cuid())
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  account    Account         @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  accountId  String
+  type       TransactionType
+  amountCents Int            // signed: expenses and outgoing transfer legs are negative
+  occurredAt DateTime        // an absolute instant (UTC); shown in the user's timezone
+  category   Category?       @relation(fields: [categoryId], references: [id])
+  categoryId String?
+  counterparty String?       // payee for expenses, payer for income
+  notes      String?
+
+  // Both legs of a transfer share the same id. Null for normal transactions.
+  transferGroupId String?
+
+  tags TransactionTag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, occurredAt(sort: Desc), id(sort: Desc)])
+  @@index([accountId, occurredAt])
+  @@index([transferGroupId])
+}
+
+model Tag {
+  id    String @id @default(cuid())
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  title String
+  color String @default("#0f766e")
+
+  transactions TransactionTag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, title])
+}
+
+model TransactionTag {
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  transactionId String
+  tag           Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  tagId         String
+
+  @@id([transactionId, tagId])
+  @@index([tagId])
+}
+
+// Refresh tokens rotate on every use. `familyId` ties a chain together so a replayed (stolen) token
+// revokes the whole family.
+model RefreshToken {
+  id        String    @id @default(cuid())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  familyId  String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}

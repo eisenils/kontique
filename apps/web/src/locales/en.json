@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "Kontique",
+    "tagline": "Your money, calmly organised."
+  },
+  "nav": {
+    "dashboard": "Home",
+    "transactions": "Transactions",
+    "settings": "Settings",
+    "main": "Main navigation"
+  },
+  "dashboard": {
+    "title": "Home",
+    "subtitle": "A calm overview of your money.",
+    "balance": "Total balance",
+    "income": "Income this month",
+    "expenses": "Expenses this month",
+    "soon": "Coming with transactions",
+    "status": {
+      "title": "System status",
+      "checking": "Checking…",
+      "api": "Server",
+      "database": "Database",
+      "up": "Running",
+      "down": "Not reachable"
+    }
+  },
+  "transactions": {
+    "title": "Transactions",
+    "emptyTitle": "No transactions yet",
+    "emptyText": "This is where your income, expenses and transfers will show up."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Make Kontique feel like yours.",
+    "language": "Language",
+    "languageHint": "Used for all texts and number formats.",
+    "theme": "Appearance",
+    "themeHint": "Follow your device or pick a look.",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Auto"
+    },
+    "font": "Typeface",
+    "fontHint": "Use Kontique's own typeface or your device's native one.",
+    "fonts": {
+      "brand": "Kontique",
+      "system": "System"
+    }
+  },
+  "common": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "optional": "optional"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "welcomeBack": "Welcome back",
+    "subtitle": "Sign in to see your money at a glance.",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "invalid": "That email and password don't match.",
+    "noAccount": "No account yet? Ask the owner of this Kontique to create one for you.",
+    "panelText": "Accounts, spending and trends in one quiet place. Private and self-hosted."
+  },
+  "welcome": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "title1": "Make it yours",
+    "text1": "Pick how Kontique looks and feels. You can change all of this later in Settings.",
+    "title2": "Add your first account",
+    "text2": "A checking account, a wallet or savings. You can add more later.",
+    "accountName": "Account name",
+    "accountNamePlaceholder": "e.g. Checking account",
+    "openingBalance": "Current balance",
+    "currency": "Currency",
+    "next": "Continue",
+    "back": "Back",
+    "finish": "Finish"
+  }
+}

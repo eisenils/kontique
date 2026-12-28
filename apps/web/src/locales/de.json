@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "Kontique",
+    "tagline": "Dein Geld, ruhig sortiert."
+  },
+  "nav": {
+    "dashboard": "Start",
+    "transactions": "Umsätze",
+    "settings": "Einstellungen",
+    "main": "Hauptnavigation"
+  },
+  "dashboard": {
+    "title": "Start",
+    "subtitle": "Ein ruhiger Überblick über dein Geld.",
+    "balance": "Gesamtsaldo",
+    "income": "Einnahmen diesen Monat",
+    "expenses": "Ausgaben diesen Monat",
+    "soon": "Kommt mit den Umsätzen",
+    "status": {
+      "title": "Systemstatus",
+      "checking": "Prüfe…",
+      "api": "Server",
+      "database": "Datenbank",
+      "up": "Läuft",
+      "down": "Nicht erreichbar"
+    }
+  },
+  "transactions": {
+    "title": "Umsätze",
+    "emptyTitle": "Noch keine Umsätze",
+    "emptyText": "Hier erscheinen deine Einnahmen, Ausgaben und Umbuchungen."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "subtitle": "Mach Kontique zu deinem.",
+    "language": "Sprache",
+    "languageHint": "Gilt für alle Texte und Zahlenformate.",
+    "theme": "Darstellung",
+    "themeHint": "Dem Gerät folgen oder einen Look wählen.",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "Auto"
+    },
+    "font": "Schrift",
+    "fontHint": "Kontiques eigene Schrift oder die Systemschrift deines Geräts.",
+    "fonts": {
+      "brand": "Kontique",
+      "system": "System"
+    }
+  },
+  "common": {
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "optional": "optional"
+  },
+  "auth": {
+    "signIn": "Anmelden",
+    "welcomeBack": "Willkommen zurück",
+    "subtitle": "Melde dich an und behalte dein Geld im Blick.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "invalid": "E-Mail und Passwort passen nicht zusammen.",
+    "noAccount": "Noch kein Konto? Bitte den Besitzer dieser Kontique-Instanz, eines für dich anzulegen.",
+    "panelText": "Konten, Ausgaben und Trends an einem ruhigen Ort. Privat und selbst gehostet."
+  },
+  "welcome": {
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "title1": "Mach es zu deinem",
+    "text1": "Wähle, wie Kontique aussieht und sich anfühlt. Du kannst alles später in den Einstellungen ändern.",
+    "title2": "Dein erstes Konto",
+    "text2": "Ein Girokonto, ein Geldbeutel oder Erspartes. Weitere kannst du später hinzufügen.",
+    "accountName": "Kontoname",
+    "accountNamePlaceholder": "z. B. Girokonto",
+    "openingBalance": "Aktueller Kontostand",
+    "currency": "Währung",
+    "next": "Weiter",
+    "back": "Zurück",
+    "finish": "Fertig"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+docker-compose.override.yml
+
+# Generated Prisma client (created by `prisma generate`)
+apps/api/src/generated/

@@ -1,0 +1,29 @@
+{
+  "name": "kontique",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "version": "2.0.0",
+  "description": "Kontique \u2013 personal expense tracker (self-hosted)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm --filter \"./apps/*\" build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:down": "docker compose -f docker-compose.dev.yml down",
+    "db:migrate": "pnpm --filter @kontique/api db:migrate",
+    "db:seed": "pnpm --filter @kontique/api db:seed",
+    "db:studio": "pnpm --filter @kontique/api db:studio",
+    "db:generate": "pnpm --filter @kontique/api db:generate",
+    "design:build": "pnpm --filter @kontique/web design:build",
+    "preview": "pnpm build && pnpm --filter @kontique/api preview"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

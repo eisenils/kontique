@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Components use ONLY these semantic colors (bg-surface, text-muted, …),
+ * never raw palette values. Dark mode swaps the variables, components stay untouched.
+ * See docs/DESIGN_SYSTEM.md.
+ */
+@theme inline {
+  --font-sans: var(--font-body);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 2px oklch(0.3 0.02 200 / 0.05), 0 4px 16px oklch(0.3 0.02 200 / 0.05);
+}
+
+:root {
+  --font-body: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+  --bg: oklch(0.982 0.005 95);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.007 95);
+  --border: oklch(0.915 0.008 95);
+  --text: oklch(0.23 0.02 200);
+  --muted: oklch(0.52 0.02 200);
+  --primary: oklch(0.5 0.1 175);
+  --primary-hover: oklch(0.44 0.095 175);
+  --primary-soft: oklch(0.955 0.035 175);
+  --on-primary: oklch(1 0 0);
+  --positive: oklch(0.52 0.13 155);
+  --negative: oklch(0.56 0.17 25);
+  --warning: oklch(0.7 0.14 75);
+}
+
+/* Typeface option: the device's native UI font. */
+:root[data-font='system'] {
+  --font-body:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: oklch(0.175 0.012 200);
+  --surface: oklch(0.215 0.014 200);
+  --surface-2: oklch(0.255 0.014 200);
+  --border: oklch(0.31 0.014 200);
+  --text: oklch(0.955 0.006 95);
+  --muted: oklch(0.72 0.016 200);
+  --primary: oklch(0.76 0.135 172);
+  --primary-hover: oklch(0.82 0.13 172);
+  --primary-soft: oklch(0.3 0.05 172);
+  --on-primary: oklch(0.18 0.02 200);
+  --positive: oklch(0.78 0.14 155);
+  --negative: oklch(0.74 0.14 25);
+  --warning: oklch(0.8 0.13 80);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+  }
+  :root:not([data-font='system']) body {
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* Amounts: aligned digits, never jumping when values change. */
+.money {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
