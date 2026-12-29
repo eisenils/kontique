@@ -34,6 +34,7 @@ model User {
   theme        String   @default("system") // 'light' | 'dark' | 'system'
   font         String   @default("brand") // 'brand' | 'system' (native OS font)
   timezone     String   @default("Europe/Berlin") // day boundaries and date ranges are computed in this zone
+  onboardedAt  DateTime?
 
   accounts      Account[]
   tags          Tag[]

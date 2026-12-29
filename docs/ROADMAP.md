@@ -19,26 +19,22 @@ static serving, Tailwind design tokens, app shell (sidebar / mobile tabs), i18n 
 (brand font or system font), money utils, category tree, tests, the living design system (`docs/design-system.html`,
 `/design-system.html`) with screens for login, first run, home, transactions and settings, and the dev/deploy guides.
 
-### ⏭ Step 1 — Auth, login screen & first-run flow
+### ✅ Step 1a — Auth API, CLI, migration
 
-- Prisma: nothing new (User, RefreshToken exist). Add `@node-rs/argon2`.
-- API: `POST /api/auth/login`, `POST /api/auth/refresh`, `POST /api/auth/logout`, `GET /api/me`,
-  `PATCH /api/me` (name, language, theme, timezone), `POST /api/me/password`.
-- Cookies + rotation + reuse detection + Origin check + strict login rate limit (see ARCHITECTURE).
-- CLI `src/cli.ts` (bundled as `dist/cli.js`): `user:create`, `user:list`, `user:reset-password`, `user:delete`.
-  First user = OWNER.
-- **Design is already done** (see "Login" and "First run" in the design system): `LoginView` and `WelcomeView` exist as
-  presentational components. This step wires them up and polishes them with real states.
-- Web: login page (`LoginView` + API; error and pending states, password manager friendly), auth context (`useMe`),
-  protected routes, logout in sidebar/settings, change-password form in Settings, `User.font` added to `PATCH /me`.
-- **First-run flow** (`/welcome`, shown once after the first sign-in, skippable on step 1): preferences
-  (language, appearance, typeface) saved to the account; the "first account" screen is wired in step 3 when the
-  accounts API exists. A `User.onboardedAt` timestamp (new migration) decides whether to show it.
-- Shared: Zod schemas for auth/me payloads.
-- **Accept:** cannot reach app pages logged out; refresh happens transparently; reused refresh token logs the
-  family out; wrong password and unknown email look identical; login and first run are usable one-handed on a 375 px
-  phone and fine at 1280 px in both languages and both themes; tests cover login, refresh rotation/reuse, Origin check,
-  and the first-run redirect.
+- `POST /api/auth/login|refresh|logout`, `GET|PATCH /api/me` (name, language, theme, font, timezone, onboarded),
+  `POST /api/me/password`; shared Zod schemas; `User.onboardedAt`.
+- HttpOnly cookies, rotation with reuse detection, Origin + JSON check, rate limits.
+- CLI `user:create|list|reset-password|delete`; first user = OWNER.
+- Tests: login, identical errors, rotation/reuse, Origin check, preferences, password change.
+
+### ⏭ Step 1b — Login, first run and settings in the web app
+
+- Wire `LoginView` (error, pending, password manager friendly), `useMe`, protected routes, logout.
+- Refresh transparently, one refresh at a time (also across tabs), otherwise reuse detection signs the user out.
+- `/welcome` once after first sign-in (`onboardedAt`), skippable; preferences saved to the account.
+- Change-password form in Settings; design system examples; `pnpm design:build`.
+- **Accept:** app pages unreachable logged out; usable one-handed at 375 px and fine at 1280 px, EN/DE, light/dark,
+  both typefaces; test for the first-run redirect.
 
 ### ⬜ Step 2 — First deployment on the VPS
 

@@ -8,7 +8,10 @@ import Fastify, { type FastifyError } from 'fastify';
 import { ZodError } from 'zod';
 import type { Config } from './config.js';
 import type { PrismaClient } from './db.js';
+import { HttpError } from './errors.js';
+import { authRoutes } from './routes/auth.js';
 import { healthRoutes } from './routes/health.js';
+import { meRoutes } from './routes/me.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -21,6 +24,8 @@ export interface AppDeps {
   config: Config;
   prisma: PrismaClient;
 }
+
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export async function buildApp({ config, prisma }: AppDeps) {
   const app = Fastify({
@@ -43,17 +48,29 @@ export async function buildApp({ config, prisma }: AppDeps) {
   await app.register(cookie, { secret: config.AUTH_SECRET });
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
 
+  // CSRF: state-changing requests must come from our own origin and be JSON.
+  const appOrigin = new URL(config.APP_URL).origin;
+  app.addHook('onRequest', async (request) => {
+    if (SAFE_METHODS.has(request.method)) return;
+    if (request.headers.origin !== appOrigin) throw new HttpError(403, 'invalid_origin');
+    const type = request.headers['content-type']?.split(';')[0]?.trim().toLowerCase();
+    if (type !== 'application/json') throw new HttpError(415, 'json_required');
+  });
+
   app.setErrorHandler((error: FastifyError | ZodError, request, reply) => {
     if (error instanceof ZodError) {
       return reply.status(400).send({ error: 'validation_error', issues: error.issues });
     }
     const status = error.statusCode ?? 500;
+    if (status === 429) return reply.status(429).send({ error: 'rate_limited' });
     if (status >= 500) request.log.error(error);
     return reply.status(status).send({ error: status >= 500 ? 'internal_error' : error.message });
   });
 
   // API ────────────────────────────────────────────────────────────────
   await app.register(healthRoutes, { prefix: '/api' });
+  await app.register(authRoutes, { prefix: '/api/auth' });
+  await app.register(meRoutes, { prefix: '/api' });
 
   // Web app (same origin) ──────────────────────────────────────────────
   const webDist = config.WEB_DIST ?? path.resolve(import.meta.dirname, '../../web/dist');

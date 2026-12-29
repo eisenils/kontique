@@ -74,3 +74,18 @@ feel. Implemented with one CSS variable (`--font-body`) switched by `data-font` 
 
 Most use is on a phone. Every screen is designed at 375 px, verified at 320/375/768/1280, and reviewed in the design system
 frames before it is considered done.
+
+## D15 — Sessions without a JWT library (2026-12-29)
+
+Access token: a signed cookie (`userId.expiry`, 15 min) using `@fastify/cookie`. Refresh token: 32 random bytes, stored
+as SHA-256, rotated on each use, 30 days sliding. Consequence: logout, password change and user deletion cannot recall
+an access token already copied elsewhere; it expires within 15 minutes (a deleted user gets 401 on `/me` at once).
+A lost refresh response makes the next attempt look like reuse, so that device has to sign in again.
+
+## D16 — The CLI generates passwords (2026-12-29)
+
+`user:create` and `user:reset-password` print a random password once. Nothing secret lands in shell history.
+
+## D17 — Step 1 split into 1a (API) and 1b (web) (2026-12-29)
+
+Smaller, separately testable changes.

@@ -75,6 +75,9 @@ docker compose exec app node dist/cli.js user:list
 docker compose exec app node dist/cli.js user:reset-password --email you@example.com
 ```
 
+`user:create` and `user:reset-password` print a generated password once; change it in Settings (step 1b).
+Delete with `user:delete --email … --yes` (removes all of that user's data).
+
 The first user becomes the owner. Each user only ever sees their own data.
 
 ## 4. Share it and collect feedback

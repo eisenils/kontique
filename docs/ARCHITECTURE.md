@@ -50,15 +50,16 @@ In development Vite (:5173) proxies `/api` to the API (:3000), so it behaves the
 7. **Ownership:** every user-owned table has `userId`. Another user joining later needs no schema change;
    "household sharing" later adds a `Household` and a `householdId` on owned tables (additive migration).
 
-## Auth (implemented in step 1)
+## Auth (API: step 1a, web: step 1b)
 
 - Email + password, `argon2id` hashes (via `@node-rs/argon2`).
 - Short-lived access token + rotating refresh token, both `HttpOnly; Secure; SameSite=Lax; Path=/` cookies.
   Refresh tokens are stored hashed with a `familyId`; reuse of a rotated token revokes the whole family.
 - Cookies are `Secure` exactly when `APP_URL` starts with `https://` (so local `http://localhost` testing works).
 - CSRF: cookies are `SameSite=Lax`, state-changing routes accept only `application/json` and
-  an `Origin` header equal to `APP_URL` (checked in a global hook). No token juggling needed on the client.
-- `@fastify/rate-limit`: global 300/min/IP; login and refresh much stricter (e.g. 10/15 min per IP+email).
+  an `Origin` header equal to `APP_URL` (checked in a global hook). The client sends `{}` when there is nothing to send. No token juggling needed.
+- `@fastify/rate-limit`: global 300/min/IP; login and refresh much stricter (login 10/15 min per IP+email,
+  password change 10/15 min per IP, refresh 30/15 min per IP because it carries no email).
 - Login errors never reveal whether an email exists. Timing-safe hash check even for unknown users.
 - v1 has **no public registration**: users are created via CLI on the server
   (`docker compose exec app node dist/cli.js user:create …`, also `user:reset-password`, `user:list`).
