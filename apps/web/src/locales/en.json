@@ -47,12 +47,30 @@
     "fonts": {
       "brand": "Kontique",
       "system": "System"
+    },
+    "saveError": "Couldn't save to your account. Please try again.",
+    "account": {
+      "title": "Account",
+      "signedInAs": "Signed in as {{email}}",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "newPasswordHint": "At least {{count}} characters.",
+      "required": "Please enter your current password.",
+      "change": "Change password",
+      "changed": "Password changed. Other devices were signed out.",
+      "wrongPassword": "The current password is not correct.",
+      "failed": "The password could not be changed.",
+      "logout": "Sign out",
+      "logoutFailed": "Sign-out didn't work. Please try again."
     }
   },
   "common": {
     "today": "Today",
     "yesterday": "Yesterday",
-    "optional": "optional"
+    "optional": "optional",
+    "loading": "Loading…",
+    "loadError": "Kontique can't reach the server.",
+    "retry": "Try again"
   },
   "auth": {
     "signIn": "Sign in",
@@ -64,7 +82,9 @@
     "hidePassword": "Hide password",
     "invalid": "That email and password don't match.",
     "noAccount": "No account yet? Ask the owner of this Kontique to create one for you.",
-    "panelText": "Accounts, spending and trends in one quiet place. Private and self-hosted."
+    "panelText": "Accounts, spending and trends in one quiet place. Private and self-hosted.",
+    "tooMany": "Too many attempts. Please wait a few minutes.",
+    "failed": "Sign-in didn't work. Please try again."
   },
   "welcome": {
     "stepOf": "Step {{current}} of {{total}}",
@@ -78,6 +98,7 @@
     "currency": "Currency",
     "next": "Continue",
     "back": "Back",
-    "finish": "Finish"
+    "finish": "Finish",
+    "skip": "Skip"
   }
 }

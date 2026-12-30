@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import { cn } from '../../lib/cn';
 import { Logo } from '../ui/Logo';
+import type { ReactNode } from 'react';
 
 const NAV: { to: string; key: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/', key: 'nav.dashboard', icon: LayoutDashboard, end: true },
@@ -10,7 +11,7 @@ const NAV: { to: string; key: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/settings', key: 'nav.settings', icon: Settings },
 ];
 
-export function AppShell() {
+export function AppShell({ footer }: { footer?: ReactNode }) {
   const { t } = useTranslation();
 
   return (
@@ -38,6 +39,7 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
+        {footer ? <div className="mt-auto">{footer}</div> : null}
       </aside>
 
       <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 sm:px-8 sm:pt-10 lg:pb-12">

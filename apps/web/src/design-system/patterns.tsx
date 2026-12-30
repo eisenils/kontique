@@ -14,6 +14,7 @@ import { WelcomeView } from '../features/onboarding/WelcomeView';
 import { DayHeader, TransactionRow } from '../features/transactions/TransactionRow';
 import { SettingsPage } from '../pages/SettingsPage';
 import { sampleDays } from './sample-data';
+import { AccountSection } from '../features/settings/AccountSection';
 
 export const PATTERNS = {
   login: 'Login',
@@ -22,6 +23,8 @@ export const PATTERNS = {
   home: 'Home',
   transactions: 'Transactions',
   settings: 'Settings',
+  'login-error': 'Login · error',
+  'welcome-live': 'First run · until step 3',
 } as const;
 export type PatternName = keyof typeof PATTERNS;
 
@@ -122,11 +125,19 @@ function ShellDemo({ initial }: { initial: '/' | '/transactions' | '/settings' }
         <Route element={<AppShell />}>
           <Route index element={<HomeDemo />} />
           <Route path="transactions" element={<TransactionsDemo />} />
-          <Route path="settings" element={<SettingsPage />} />
+          <Route
+            path="settings"
+            element={<SettingsPage account={<AccountSection email="me@example.com" />} />}
+          />
         </Route>
       </Routes>
     </MemoryRouter>
   );
+}
+
+function LoginErrorDemo() {
+  const { t } = useTranslation();
+  return <LoginView error={t('auth.invalid')} />;
 }
 
 /** A full screen, rendered alone (this is what the preview iframes load). */
@@ -144,5 +155,9 @@ export function PatternPage({ name }: { name: PatternName }) {
       return <ShellDemo initial="/transactions" />;
     case 'settings':
       return <ShellDemo initial="/settings" />;
+    case 'login-error':
+      return <LoginErrorDemo />;
+    case 'welcome-live':
+      return <WelcomeView accountStep={false} onSkip={() => undefined} />;
   }
 }

@@ -47,12 +47,30 @@
     "fonts": {
       "brand": "Kontique",
       "system": "System"
+    },
+    "saveError": "Konnte nicht in deinem Konto gespeichert werden. Bitte versuche es erneut.",
+    "account": {
+      "title": "Konto",
+      "signedInAs": "Angemeldet als {{email}}",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "newPasswordHint": "Mindestens {{count}} Zeichen.",
+      "required": "Bitte gib dein aktuelles Passwort ein.",
+      "change": "Passwort ändern",
+      "changed": "Passwort geändert. Andere Geräte wurden abgemeldet.",
+      "wrongPassword": "Das aktuelle Passwort stimmt nicht.",
+      "failed": "Das Passwort konnte nicht geändert werden.",
+      "logout": "Abmelden",
+      "logoutFailed": "Die Abmeldung hat nicht geklappt. Bitte versuche es erneut."
     }
   },
   "common": {
     "today": "Heute",
     "yesterday": "Gestern",
-    "optional": "optional"
+    "optional": "optional",
+    "loading": "Lädt…",
+    "loadError": "Kontique erreicht den Server nicht.",
+    "retry": "Erneut versuchen"
   },
   "auth": {
     "signIn": "Anmelden",
@@ -64,7 +82,9 @@
     "hidePassword": "Passwort verbergen",
     "invalid": "E-Mail und Passwort passen nicht zusammen.",
     "noAccount": "Noch kein Konto? Bitte den Besitzer dieser Kontique-Instanz, eines für dich anzulegen.",
-    "panelText": "Konten, Ausgaben und Trends an einem ruhigen Ort. Privat und selbst gehostet."
+    "panelText": "Konten, Ausgaben und Trends an einem ruhigen Ort. Privat und selbst gehostet.",
+    "tooMany": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+    "failed": "Die Anmeldung hat nicht geklappt. Bitte versuche es erneut."
   },
   "welcome": {
     "stepOf": "Schritt {{current}} von {{total}}",
@@ -78,6 +98,7 @@
     "currency": "Währung",
     "next": "Weiter",
     "back": "Zurück",
-    "finish": "Fertig"
+    "finish": "Fertig",
+    "skip": "Überspringen"
   }
 }

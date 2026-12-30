@@ -32,7 +32,7 @@ export function SegmentedControl<T extends string>({
             aria-checked={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'h-9 rounded-[0.6rem] px-4 text-sm font-semibold transition-colors',
+              'h-11 rounded-[0.6rem] px-4 text-sm font-semibold transition-colors',
               active ? 'bg-surface text-text shadow-card' : 'text-muted hover:text-text',
             )}
           >

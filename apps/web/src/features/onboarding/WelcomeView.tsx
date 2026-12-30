@@ -16,14 +16,23 @@ const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', de: 'Deutsch' 
 
 /**
  * First-run flow shown once after the first sign-in: (1) preferences, (2) first account.
- * Presentational: step 2's data is handed to `onFinish`; step 3 of the roadmap wires it to the API.
+ * Presentational. `accountStep={false}` hides step 2 until the accounts API exists (roadmap step 3).
  */
 export function WelcomeView({
   initialStep = 1,
+  accountStep = true,
   onFinish,
+  onSkip,
+  pending,
+  error,
 }: {
   initialStep?: 1 | 2;
+  accountStep?: boolean;
   onFinish?: (account: { name: string; openingBalance: string }) => void;
+  onSkip?: () => void;
+  pending?: boolean;
+  /** Already translated message. */
+  error?: string;
 }) {
   const { t } = useTranslation();
   const [step, setStep] = useState<1 | 2>(initialStep);
@@ -32,27 +41,30 @@ export function WelcomeView({
   const [name, setName] = useState('');
   const [balance, setBalance] = useState('');
   const language = currentLanguage();
+  const goesToAccount = accountStep && step === 1;
 
   return (
     <div className="flex min-h-dvh flex-col px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:items-center sm:justify-center sm:py-12">
       <div className="w-full sm:max-w-md">
         <Logo className="mb-8" />
-        <div className="mb-6">
-          <div className="mb-2 flex gap-2" aria-hidden>
-            {Array.from({ length: TOTAL_STEPS }, (_, index) => (
-              <span
-                key={index}
-                className={cn(
-                  'h-1.5 flex-1 rounded-full',
-                  index < step ? 'bg-primary' : 'bg-surface-2',
-                )}
-              />
-            ))}
+        {accountStep ? (
+          <div className="mb-6">
+            <div className="mb-2 flex gap-2" aria-hidden>
+              {Array.from({ length: TOTAL_STEPS }, (_, index) => (
+                <span
+                  key={index}
+                  className={cn(
+                    'h-1.5 flex-1 rounded-full',
+                    index < step ? 'bg-primary' : 'bg-surface-2',
+                  )}
+                />
+              ))}
+            </div>
+            <p className="text-sm font-semibold text-muted">
+              {t('welcome.stepOf', { current: step, total: TOTAL_STEPS })}
+            </p>
           </div>
-          <p className="text-sm font-semibold text-muted">
-            {t('welcome.stepOf', { current: step, total: TOTAL_STEPS })}
-          </p>
-        </div>
+        ) : null}
 
         <div className="sm:rounded-card sm:border sm:border-border sm:bg-surface sm:p-8 sm:shadow-card">
           {step === 1 ? (
@@ -132,6 +144,12 @@ export function WelcomeView({
           )}
         </div>
 
+        {error ? (
+          <p role="alert" className="mt-4 text-sm font-medium text-negative">
+            {error}
+          </p>
+        ) : null}
+
         <div className="mt-8 flex gap-3">
           {step === 2 ? (
             <Button variant="secondary" size="lg" onClick={() => setStep(1)}>
@@ -141,13 +159,25 @@ export function WelcomeView({
           <Button
             size="lg"
             className="flex-1"
+            disabled={pending}
             onClick={() =>
-              step === 1 ? setStep(2) : onFinish?.({ name, openingBalance: balance })
+              goesToAccount ? setStep(2) : onFinish?.({ name, openingBalance: balance })
             }
           >
-            {step === 1 ? t('welcome.next') : t('welcome.finish')}
+            {goesToAccount ? t('welcome.next') : t('welcome.finish')}
           </Button>
         </div>
+        {onSkip ? (
+          <Button
+            variant="ghost"
+            size="lg"
+            className="mt-2 w-full"
+            disabled={pending}
+            onClick={onSkip}
+          >
+            {t('welcome.skip')}
+          </Button>
+        ) : null}
       </div>
     </div>
   );

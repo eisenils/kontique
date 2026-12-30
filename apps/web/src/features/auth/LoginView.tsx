@@ -59,6 +59,7 @@ export function LoginView({ onSubmit, pending, error }: LoginViewProps) {
                   {...props}
                   type="email"
                   inputMode="email"
+                  name="email"
                   autoComplete="username"
                   autoCapitalize="none"
                   value={email}
@@ -73,6 +74,7 @@ export function LoginView({ onSubmit, pending, error }: LoginViewProps) {
                   <Input
                     {...props}
                     type={reveal ? 'text' : 'password'}
+                    name="password"
                     autoComplete="current-password"
                     className="pr-12"
                     value={password}
@@ -83,7 +85,7 @@ export function LoginView({ onSubmit, pending, error }: LoginViewProps) {
                     type="button"
                     onClick={() => setReveal((value) => !value)}
                     aria-label={reveal ? t('auth.hidePassword') : t('auth.showPassword')}
-                    className="absolute top-1/2 right-1.5 grid size-10 -translate-y-1/2 place-items-center rounded-control text-muted hover:text-text"
+                    className="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-control text-muted hover:text-text"
                   >
                     {reveal ? (
                       <EyeOff className="size-5" aria-hidden />
