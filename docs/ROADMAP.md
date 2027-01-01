@@ -47,6 +47,8 @@ that worked, including update and rollback.
 
 ### ⬜ Step 3 — Accounts, tags, categories (and the first-account screen of the first-run flow)
 
+Split: **3a** API (accounts, tags, categories, isolation tests), **3b** web (settings screens, first-account screen).
+
 - API: accounts CRUD (archive instead of delete when it has transactions) with **derived balances via SQL
   aggregate**; tags CRUD; `GET /api/categories` (tree with keys; labels come from shared).
 - Web: Settings → Accounts, Tags (colour picker, chips); shared `Field`, `Input`, `Dialog/Sheet`, `Toast` components.

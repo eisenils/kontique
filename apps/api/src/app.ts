@@ -12,6 +12,9 @@ import { HttpError } from './errors.js';
 import { authRoutes } from './routes/auth.js';
 import { healthRoutes } from './routes/health.js';
 import { meRoutes } from './routes/me.js';
+import { accountRoutes } from './routes/accounts.js';
+import { categoryRoutes } from './routes/categories.js';
+import { tagRoutes } from './routes/tags.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -71,6 +74,9 @@ export async function buildApp({ config, prisma }: AppDeps) {
   await app.register(healthRoutes, { prefix: '/api' });
   await app.register(authRoutes, { prefix: '/api/auth' });
   await app.register(meRoutes, { prefix: '/api' });
+  await app.register(accountRoutes, { prefix: '/api' });
+  await app.register(tagRoutes, { prefix: '/api' });
+  await app.register(categoryRoutes, { prefix: '/api' });
 
   // Web app (same origin) ──────────────────────────────────────────────
   const webDist = config.WEB_DIST ?? path.resolve(import.meta.dirname, '../../web/dist');

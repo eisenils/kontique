@@ -89,3 +89,7 @@ A lost refresh response makes the next attempt look like reuse, so that device h
 ## D17 — Step 1 split into 1a (API) and 1b (web) (2026-12-29)
 
 Smaller, separately testable changes.
+
+## D18 — Step 3 split into 3a (API) and 3b (web); database tests are opt-in (2027-01-01)
+
+Integration tests run in a throwaway PostgreSQL schema when `TEST_DATABASE_URL` is set, and are skipped otherwise.
