@@ -78,6 +78,18 @@ describe('login', () => {
     expect(res.cookies.every((c) => c.secure)).toBe(true);
     await secure.close();
   });
+
+  it('cannot dodge the rate limit with a faked X-Forwarded-For', async () => {
+    const attempt = (i: number) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/auth/login',
+        headers: { origin: ORIGIN, 'x-forwarded-for': `198.51.100.${i}, 203.0.113.7` },
+        payload: { email: 'me@example.com', password: 'nope' },
+      });
+    for (let i = 0; i < 10; i++) await attempt(i);
+    expect((await attempt(10)).statusCode).toBe(429);
+  });
 });
 
 describe('CSRF checks', () => {

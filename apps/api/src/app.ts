@@ -30,8 +30,8 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 export async function buildApp({ config, prisma }: AppDeps) {
   const app = Fastify({
     logger: config.NODE_ENV === 'test' ? false : { level: config.LOG_LEVEL },
-    // Traefik (and Cloudflare in front of it) set X-Forwarded-For; needed for correct client IPs.
-    trustProxy: true,
+    // Only proxies on private networks (Traefik) may set X-Forwarded-For, so clients cannot fake their IP.
+    trustProxy: 'loopback, uniquelocal',
     bodyLimit: 5 * 1024 * 1024, // CSV imports
   });
 

@@ -20,7 +20,7 @@ services:
 
   app:
     build: .
-    image: kontique:local # built on the server, never pushed to a registry
+    image: ${TRAEFIK_NAME:-kontique}:local # one image per instance, never pushed to a registry
     restart: unless-stopped
     depends_on:
       db:

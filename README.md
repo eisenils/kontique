@@ -72,4 +72,4 @@ updates, rollbacks, backups — is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Status
 
-Step 0 (foundation) is done; the next step is login and users. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Steps 0 and 1 are done; the next step is the first deployment. See [docs/ROADMAP.md](docs/ROADMAP.md).

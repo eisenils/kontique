@@ -27,7 +27,7 @@ static serving, Tailwind design tokens, app shell (sidebar / mobile tabs), i18n 
 - CLI `user:create|list|reset-password|delete`; first user = OWNER.
 - Tests: login, identical errors, rotation/reuse, Origin check, preferences, password change.
 
-### ⏭ Step 1b — Login, first run and settings in the web app
+### ✅ Step 1b — Login, first run and settings in the web app
 
 - Wire `LoginView` (error, pending, password manager friendly), `useMe`, protected routes, logout.
 - Refresh transparently, one refresh at a time (also across tabs), otherwise reuse detection signs the user out.
@@ -36,7 +36,7 @@ static serving, Tailwind design tokens, app shell (sidebar / mobile tabs), i18n 
 - **Accept:** app pages unreachable logged out; usable one-handed at 375 px and fine at 1280 px, EN/DE, light/dark,
   both typefaces; test for the first-run redirect.
 
-### ⬜ Step 2 — First deployment on the VPS
+### ✅ Step 2 — First deployment on the VPS
 
 Prove the production path early with the small app: build and start with compose behind Traefik/Cloudflare, create
 your user via CLI, log in, check cookies (`Secure`, same origin), `/api/health`, container healthcheck, restart

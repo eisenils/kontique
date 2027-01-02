@@ -89,3 +89,12 @@ A lost refresh response makes the next attempt look like reuse, so that device h
 ## D17 — Step 1 split into 1a (API) and 1b (web) (2026-12-29)
 
 Smaller, separately testable changes.
+
+## D18 — Trust only private-network proxies (2026-12-31)
+
+`X-Forwarded-For` is accepted from loopback and private addresses only. Behind Cloudflare the app sees Cloudflare's
+address, so per-visitor limiting is done by a Cloudflare WAF rule.
+
+## D19 — One deployment guide (2026-12-31)
+
+Step 2 updates `docs/DEPLOYMENT.md` instead of adding `docs/DEPLOY.md`.

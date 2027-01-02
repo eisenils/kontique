@@ -64,6 +64,7 @@ In development Vite (:5173) proxies `/api` to the API (:3000), so it behaves the
 - v1 has **no public registration**: users are created via CLI on the server
   (`docker compose exec app node dist/cli.js user:create …`, also `user:reset-password`, `user:list`).
   The first user becomes `OWNER`. A registration/reset UI is a later step.
+- Client IP: `X-Forwarded-For` is trusted only from private-network proxies (D18).
 
 ## Frontend conventions
 
